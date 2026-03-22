@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Calcolo Fattura</title>
+</head>
+<body>
+<h1>CALCOLO FATTURA JS</h1>
+
+<form id="fattura">
+    NOME <input type="text" name="nome" maxlength="30"><br/>
+    COGNOME <input type="text" name="cognome" maxlength="30"><br/>
+    Numero di t-shirt <input type="number" name="numeroTS"><br/>
+    <input type="submit" value="CALCOLA FATTURA"><br/>
+</form>
+
+<script>
+const form = document.getElementById('fattura');
+
+form.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    let nome = form.nome.value;
+    let cognome = form.cognome.value;
+    let numero = parseInt(form.numeroTS.value);
+
+    const prezzo = 20; // prezzo per t-shirt
+    let imponibile = numero * prezzo;
+    let iva = imponibile * 0.22; // 22% IVA
+    let totFattura = imponibile + iva;
+
+    // Mostro alert
+    alert(
+        `Fattura per: ${nome} ${cognome}\n` +
+        `Numero t-shirt: ${numero}\n` +
+        `Imponibile: €${imponibile.toFixed(2)}\n` +
+        `IVA: €${iva.toFixed(2)}\n` +
+        `Totale: €${totFattura.toFixed(2)}`
+    );
+
+    // Scrivo nella pagina usando <br> per i ritorni a capo
+    document.write(`Fattura per: ${nome} ${cognome}<br>`);
+    document.write(`Numero t-shirt: ${numero}<br>`);
+    document.write(`Imponibile: €${imponibile.toFixed(2)}<br>`);
+    document.write(`IVA: €${iva.toFixed(2)}<br>`);
+    document.write(`Totale: €${totFattura.toFixed(2)}`);
+});
+</script>
+</body>
+</html>
